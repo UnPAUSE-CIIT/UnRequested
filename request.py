@@ -29,17 +29,10 @@ class Game:
 
 def clean_folder_name(name, max_length = 30) -> str:
     name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-
-    # Remove invalid characters (Windows + Unix safe)
     name = re.sub(r'[<>:"/\\|?*\x00-\x1F]', '', name)
-
-    # Replace multiple spaces or dots with single space
     name = re.sub(r'\s+', ' ', name).strip()
-
-    # Remove trailing dots and spaces (Windows issue)
     name = name.rstrip('. ')
 
-    # Limit length
     return name[:max_length] or "untitled"
 
 def get_downloaded_games() -> list[str]:
@@ -117,7 +110,7 @@ def main():
 
             # Generate QR for download
             img = qrcode.make(link)
-            img.save(f'{fpath}/qr.png')
+            img.save(f'{fpath}/qr.png') # type: ignore
 
 if __name__ == "__main__":
     main()
